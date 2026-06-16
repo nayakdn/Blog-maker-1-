@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Blog Post</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f3f4f6; display: flex; justify-content: center; padding-top: 100px; }
+        .card { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); width: 450px; } /* Slightly widened for better writing space */
+        input, textarea { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; font-family: inherit; font-size: 14px; }
+        textarea { height: 180px; resize: vertical; } /* Added specific styling for the post content field */
+        .btn { width: 100%; padding: 10px; background-color: #3b82f6; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; font-weight: bold; }
+        .btn:hover { background-color: #2563eb; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Write New Post</h2>
+        <form action="/create" method="post">
+            <input type="text" name="title" placeholder="Post Title" required>
+            
+            <textarea name="content" placeholder="Write your story here..." required></textarea>
+            
+            <button type="submit" class="btn">Publish Post</button>
+        </form>
+        <br><a href="/" style="font-size: 14px; color: #666; text-decoration: none;">&larr; Back to Dashboard</a>
+    </div>
+</body>
+</html>

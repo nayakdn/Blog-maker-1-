@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Blog Post</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f3f4f6; display: flex; justify-content: center; padding-top: 100px; }
+        .card { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); width: 450px; } /* Slightly widened for blog editing */
+        input, textarea { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; font-family: inherit; font-size: 14px; }
+        textarea { height: 180px; resize: vertical; }
+        .btn { width: 100%; padding: 10px; background-color: #10b981; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; font-weight: bold; }
+        .btn:hover { background-color: #059669; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Edit Post</h2>
+        <form action="/update/{{ post.id }}" method="post">
+            
+            <label style="font-size: 14px; font-weight: bold; color: #4b5563;">Title</label>
+            <input type="text" name="title" value="{{ post.title }}" required>
+            
+            <label style="font-size: 14px; font-weight: bold; color: #4b5563;">Content</label>
+            <textarea name="content" required>{{ post.content }}</textarea>
+            
+            <button type="submit" class="btn">Save Changes</button>
+        </form>
+        <br><a href="/" style="font-size: 14px; color: #666; text-decoration: none;">&larr; Cancel</a>
+    </div>
+</body>
+</html>
